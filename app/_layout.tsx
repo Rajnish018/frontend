@@ -1,24 +1,40 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
+import { AuthProvider } from "@/context/authContext";
+import { Stack } from "expo-router";
+import { GestureHandlerRootView } from "react-native-gesture-handler";
 
-import { useColorScheme } from '@/hooks/use-color-scheme';
+const Stacklayout = () => {
+  return (
+    <Stack screenOptions={{ headerShown: false }}>
+    
+      {/* 1st Screen page */}
+      <Stack.Screen name="index"/>
 
-export const unstable_settings = {
-  anchor: '(tabs)',
+      <Stack.Screen
+        name="(main)/profileModal"
+        options={{
+          presentation: "transparentModal",
+          animation: "slide_from_bottom",
+        }}
+      />
+      <Stack.Screen
+        name="(main)/newConversationModal"
+        options={{
+          presentation: "modal",
+          animation: "slide_from_bottom",
+        }}
+      />
+
+    </Stack>
+  );
 };
 
-export default function RootLayout() {
-  const colorScheme = useColorScheme();
+export default function Rootlayout() {
 
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <AuthProvider>
+        <Stacklayout />
+      </AuthProvider>
+    </GestureHandlerRootView>
   );
 }
